@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Professional Resume Generator</title>
+
+<style>
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background: #f4f6f8;
+  padding: 20px;
+}
+
+h1 {
+  text-align: center;
+}
+
+.container {
+  max-width: 1000px;
+  margin: auto;
+  display: flex;
+  gap: 20px;
+}
+
+.form-box, .resume-box {
+  background: #fff;
+  padding: 20px;
+  width: 50%;
+  border-radius: 8px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+input, textarea {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 10px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+}
+
+textarea {
+  resize: vertical;
+}
+
+button {
+  padding: 12px;
+  width: 100%;
+  background: #2c7be5;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+button:hover {
+  background: #1a68d1;
+}
+
+.resume-box {
+  display: none;
+}
+
+.resume-box h2 {
+  margin-bottom: 5px;
+}
+
+.resume-box h3 {
+  border-bottom: 2px solid #2c7be5;
+  padding-bottom: 3px;
+  margin-top: 20px;
+}
+
+.resume-box p, li {
+  font-size: 14px;
+}
+
+ul {
+  padding-left: 18px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Professional Resume Generator</h1>
+
+<div class="container">
+
+  <!-- FORM -->
+  <div class="form-box">
+    <h2>Enter Your Details</h2>
+
+    <input id="name" placeholder="Full Name">
+    <input id="email" placeholder="Email">
+    <input id="phone" placeholder="Phone Number">
+    <input id="linkedin" placeholder="LinkedIn / Portfolio URL">
+
+    <textarea id="summary" placeholder="Professional Summary (2–3 lines)"></textarea>
+
+    <input id="education" placeholder="Education (Degree, College, Year)">
+    <input id="skills" placeholder="Skills (comma separated)">
+    <textarea id="experience" placeholder="Work Experience"></textarea>
+    <textarea id="projects" placeholder="Projects / Achievements"></textarea>
+
+    <button onclick="generateResume()">Generate Resume</button>
+  </div>
+
+  <!-- RESUME -->
+  <div class="resume-box" id="resume">
+    <h2 id="r-name"></h2>
+    <p id="r-contact"></p>
+
+    <h3>Professional Summary</h3>
+    <p id="r-summary"></p>
+
+    <h3>Education</h3>
+    <p id="r-education"></p>
+
+    <h3>Skills</h3>
+    <ul id="r-skills"></ul>
+
+    <h3>Experience</h3>
+    <p id="r-experience"></p>
+
+    <h3>Projects</h3>
+    <p id="r-projects"></p>
+
+    <button onclick="window.print()">Download / Print Resume</button>
+  </div>
+
+</div>
+
+<script>
+function generateResume() {
+
+  document.getElementById("resume").style.display = "block";
+
+  document.getElementById("r-name").innerText =
+    document.getElementById("name").value;
+
+  document.getElementById("r-contact").innerText =
+    document.getElementById("email").value + " | " +
+    document.getElementById("phone").value + " | " +
+    document.getElementById("linkedin").value;
+
+  document.getElementById("r-summary").innerText =
+    document.getElementById("summary").value;
+
+  document.getElementById("r-education").innerText =
+    document.getElementById("education").value;
+
+  document.getElementById("r-experience").innerText =
+    document.getElementById("experience").value;
+
+  document.getElementById("r-projects").innerText =
+    document.getElementById("projects").value;
+
+  // Skills list
+  const skills = document.getElementById("skills").value.split(",");
+  const skillsList = document.getElementById("r-skills");
+  skillsList.innerHTML = "";
+
+  skills.forEach(skill => {
+    if (skill.trim() !== "") {
+      let li = document.createElement("li");
+      li.innerText = skill.trim();
+      skillsList.appendChild(li);
+    }
+  });
+}
+</script>
+
+</body>
+</html>
